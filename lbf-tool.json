@@ -1,0 +1,8 @@
+{
+  "name": "LBF Admin",
+  "exe": "lbfadmin",
+  "package": "lbf-admin",
+  "shellextPackage": "",
+  "shellextDll": "",
+  "wingetId": "LBF-Tools.Admin"
+}
