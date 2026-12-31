@@ -348,10 +348,14 @@ mod tests {
     fn a_damaged_log() {
         let f = saved("damaged", "*");
         let good = all(f.to_str().unwrap());
+        if good.is_empty() {
+            return; // a brand-new Windows
+        }
         let mut bytes = std::fs::read(&f).unwrap();
-        // Overwrite every other block of 64 KB from the middle on.
-        let half = bytes.len() / 2;
-        for chunk in bytes[half..].chunks_mut(0x10000).step_by(2) {
+        // Overwrite the second half of the blocks (64 KB each, behind a header of 4 KB) that hold events; a log is often larger
+        // than what is in it.
+        let used = bytes[0x1000..].chunks(0x10000).filter(|c| c.starts_with(b"ElfChnk")).count();
+        for chunk in bytes[0x1000..].chunks_mut(0x10000).take(used).skip(used / 2) {
             chunk.fill(0xAB);
         }
         std::fs::write(&f, &bytes).unwrap();
