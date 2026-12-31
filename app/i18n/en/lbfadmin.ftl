@@ -50,14 +50,25 @@ task-disable = Disable
 task-run = Run now
 loading = Loading…
 working = Working…
-changed = Done.
 shown = { $shown } of { $total }
-needs-admin = Changing this needs administrator rights: use “Restart as administrator”.
+needs-admin = This needs administrator rights: use “Restart as administrator”.
 live = Live
 live-on = ● Live
 export = Export…
 exporting = Exporting…
-exported = Exported { $count } rows to { $name }.
+exported = { $count ->
+    [one] Exported 1 row to { $name }.
+   *[other] Exported { $count } rows to { $name }.
+}
 csv-files = CSV (Excel, LibreOffice)
 col-message = Message
 col-binary = Program
+unknown = Unknown
+nothing-selected = Select a row first.
+event-gone = This event is not in the log any more.
+confirm-stop = Stop the service “{ $name }”?
+confirm-restart = Stop the service “{ $name }” and start it again?
+confirm-disable = Disable “{ $name }”? It will not start any more until it is enabled again.
+export-progress = Exporting… { $done } of { $total }
+export-failed = The file could not be saved: { $msg }
+confirm-close = The export is not finished yet. Close anyway?
