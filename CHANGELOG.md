@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 — unreleased
+## 0.1.0 — 2027-01-01
 
 - Events (EvtQuery, newest first, background loading into a virtual list, level/text filters, formatted messages or XML).
 - Services (status, startup type, PID, binary; start/stop/restart; change startup type).
